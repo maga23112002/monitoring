@@ -1,0 +1,5 @@
+asgiref==3.10.0
+Django==5.2.7
+pyasn1==0.6.1
+pysnmp==7.1.21
+sqlparse==0.5.3

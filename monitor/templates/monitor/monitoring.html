@@ -1,0 +1,34 @@
+<h2>Результаты мониторинга</h2>
+<a href="{% url 'logout' %}">Выйти</a>
+<table border="1">
+    <tr>
+        <th>Устройство</th>
+        <th>CH</th>
+        <th>SOC</th>
+        <th>SOH</th>
+        <th>DCH</th>
+        <th>Cycle</th>
+        <th>Temps</th>
+        <th>Env_Temp</th>
+        <th>Mos_Temp</th>
+        <th>Batt_Volt</th>
+        <th>Full/Remain</th>
+        <th>Время</th>
+    </tr>
+    {% for r in results %}
+    <tr>
+        <td>{{ r.device.name }}</td>
+        <td>{{ r.ch }}</td>
+        <td>{{ r.SOC }}</td>
+        <td>{{ r.SOH }}</td>
+        <td>{{ r.dch }}</td>
+        <td>{{ r.Cycle }}</td>
+        <td>{{ r.Temps_1 }}, {{ r.Temps_2 }}, {{ r.Temps_3 }}, {{ r.Temps_4 }}</td>
+        <td>{{ r.Env_Temp }}</td>
+        <td>{{ r.Mos_Temp }}</td>
+        <td>{{ r.Batt_Volt }}</td>
+        <td>{{ r.Full_Capacity }}/{{ r.Remaining_Capacity }}</td>
+        <td>{{ r.timestamp }}</td>
+    </tr>
+    {% endfor %}
+</table>
